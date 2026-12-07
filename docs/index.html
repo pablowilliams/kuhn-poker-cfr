@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poker AI that learns to bluff</title><style>
+:root { --bg:#ffffff; --panel:#f6f6f6; --line:#e2e2e2; --ink:#191919; --muted:#666666;
+        --s1:#257de0; --s2:#f47230; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#191919; --panel:#222222; --line:#383838; --ink:#efefef; --muted:#9c9c9c;
+          --s1:#338ced; --s2:#e76624; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+       font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+main { max-width:920px; margin:0 auto; padding:40px 20px 64px; }
+h1 { font-size:28px; margin:0 0 6px; letter-spacing:-0.01em; }
+h2 { font-size:17px; margin:40px 0 12px; }
+p, li { color:var(--ink); }
+.lede { color:var(--muted); margin:0 0 20px; max-width:70ch; }
+.links a { color:var(--s1); margin-right:16px; text-decoration:none; font-weight:600; }
+.hero { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin:28px 0 8px; }
+.hero .num { font-size:56px; font-weight:700; line-height:1; letter-spacing:-0.02em; }
+.hero .lbl { color:var(--muted); }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:20px 0; }
+.tile { background:var(--panel); border-radius:8px; padding:14px 16px; }
+.tile .v { font-size:22px; font-weight:700; }
+.tile .k { color:var(--muted); font-size:13px; }
+.legend { display:flex; gap:18px; font-size:13px; color:var(--muted); margin:0 0 10px; }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+.bars { display:grid; grid-template-columns:190px 1fr; gap:6px 12px; align-items:center; }
+.bars .name { font-size:14px; text-align:right; color:var(--ink); }
+.track { display:flex; flex-direction:column; gap:2px; }
+.bar { display:flex; align-items:center; gap:8px; height:16px; }
+.bar span.fill { display:block; height:100%; border-radius:0 4px 4px 0; min-width:2px; }
+.bar span.fill:hover { filter:brightness(1.12); }
+.bar span.val { font-size:12px; color:var(--ink); font-variant-numeric:tabular-nums; }
+details { margin:12px 0 0; font-size:14px; }
+summary { cursor:pointer; color:var(--muted); }
+table { border-collapse:collapse; margin:10px 0; font-size:14px; font-variant-numeric:tabular-nums; }
+th, td { padding:5px 12px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child, td:first-child { text-align:left; }
+th { color:var(--muted); font-weight:600; }
+figure { margin:16px 0; }
+figure img { max-width:100%; border-radius:6px; image-rendering:pixelated; display:block; }
+figcaption { color:var(--muted); font-size:13px; margin-top:6px; }
+.note { background:var(--panel); border-left:3px solid var(--s1); padding:12px 16px; border-radius:4px; }
+footer { margin-top:48px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:16px; }
+svg text { fill:var(--muted); font-size:12px; }
+</style></head>
+<body><main>
+<h1>Poker AI that learns to bluff</h1>
+<p class="lede">Counterfactual regret minimisation on Kuhn poker, in plain Python. It discovers bluffing on its own, at the frequency game theory predicts.</p>
+<p class="links"><a href="https://github.com/pablowilliams/kuhn-poker-cfr">Code on GitHub</a><a href="https://github.com/pablowilliams/kuhn-poker-cfr#readme">README</a><a href="results.json">results.json</a></p>
+<div class="hero"><span class="num">0.335</span><span class="lbl">how often it bets the Jack (worst card) relative to the King; game theory says <b>1/3</b></span></div><div class="tiles"><div class="tile"><div class="v">0.0016</div><div class="k">exploitability, chips per hand (0 = perfect)</div></div><div class="tile"><div class="v">-0.0556</div><div class="k">game value for player 1 (theory -0.0556)</div></div><div class="tile"><div class="v">20,000</div><div class="k">CFR iterations, under a second</div></div></div><h2>Opening: how often it bets, by card</h2><div class="bars"><div class="name">J</div><div class="track"><div class="bar" title="J · P(bet): 22.1%"><span class="fill" style="width:22.11%;background:var(--s1)"></span><span class="val">22.1%</span></div></div><div class="name">Q</div><div class="track"><div class="bar" title="Q · P(bet): 0.0%"><span class="fill" style="width:0.01%;background:var(--s1)"></span><span class="val">0.0%</span></div></div><div class="name">K</div><div class="track"><div class="bar" title="K · P(bet): 66.1%"><span class="fill" style="width:66.05%;background:var(--s1)"></span><span class="val">66.1%</span></div></div></div><details><summary>Show as table</summary><table><tr><th></th><th>P(bet)</th></tr><tr><td>J</td><td>22.1%</td></tr><tr><td>Q</td><td>0.0%</td></tr><tr><td>K</td><td>66.1%</td></tr></table></details><p>Betting the Jack is a bluff: it cannot win a showdown. Nobody told the solver to bluff; it found that a hand which never bets is easy to read.</p><h2>Facing a bet: how often it calls, by card</h2><div class="bars"><div class="name">J</div><div class="track"><div class="bar" title="J · P(call): 0.0%"><span class="fill" style="width:0.00%;background:var(--s1)"></span><span class="val">0.0%</span></div></div><div class="name">Q</div><div class="track"><div class="bar" title="Q · P(call): 34.1%"><span class="fill" style="width:34.11%;background:var(--s1)"></span><span class="val">34.1%</span></div></div><div class="name">K</div><div class="track"><div class="bar" title="K · P(call): 100.0%"><span class="fill" style="width:100.00%;background:var(--s1)"></span><span class="val">100.0%</span></div></div></div><details><summary>Show as table</summary><table><tr><th></th><th>P(call)</th></tr><tr><td>J</td><td>0.0%</td></tr><tr><td>Q</td><td>34.1%</td></tr><tr><td>K</td><td>100.0%</td></tr></table></details><details><summary>Full strategy at every decision point</summary><table><tr><th>Information set</th><th>P(pass / fold)</th><th>P(bet / call)</th></tr><tr><td>J</td><td>0.779</td><td>0.221</td></tr><tr><td>Jb</td><td>1.000</td><td>0.000</td></tr><tr><td>Jp</td><td>0.667</td><td>0.333</td></tr><tr><td>Jpb</td><td>1.000</td><td>0.000</td></tr><tr><td>K</td><td>0.339</td><td>0.661</td></tr><tr><td>Kb</td><td>0.000</td><td>1.000</td></tr><tr><td>Kp</td><td>0.000</td><td>1.000</td></tr><tr><td>Kpb</td><td>0.000</td><td>1.000</td></tr><tr><td>Q</td><td>1.000</td><td>0.000</td></tr><tr><td>Qb</td><td>0.659</td><td>0.341</td></tr><tr><td>Qp</td><td>1.000</td><td>0.000</td></tr><tr><td>Qpb</td><td>0.439</td><td>0.561</td></tr></table></details>
+<footer>Every figure on this page is read from <a href="results.json">results.json</a>, written by the
+training script; nothing is typed by hand. No data needed: the solver plays itself.</footer>
+</main></body></html>
